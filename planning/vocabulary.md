@@ -62,8 +62,8 @@
 |Tuna|Individual|Type of sea food|
 |Crab|Individual|Type of shellfish|
 |Lobster|Individual|Type of shellfish|
-||||
-||||
+|Cheese sandwich|Individual|Type of sandwich|
+|Chicken sandwich|Individual|Type of sandwich|
 ||||
 ||||
 ||||
