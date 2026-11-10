@@ -76,9 +76,12 @@ Our domain is restaurant menus, dishes, and ingredients.
    - Lettuce and tomatoes are vegetables.
    - Therefore, chicken salad contains both meat and vegetables.
 
-1. **question**
+1. **Which dishes contain at least three different ingredients?**
 
     *Example:*
+   - Tomato salad contains tomatoes, basil, olive oil, and salt.
+   - These are four different ingredients.
+   - Therefore, tomato salad contains at least three ingredients.
 
 1. **question**
 
