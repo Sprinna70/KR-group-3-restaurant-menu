@@ -9,6 +9,45 @@
     <owl:Ontology rdf:about="http://example.org/restaurant-menu">
         <owl:versionIRI rdf:resource="http://example.org/restaurant-menu"/>
     </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/restaurant-menu#AnimalDerivedIngredient -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#AnimalDerivedIngredient">
+        <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Ingredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Dish -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#Dish"/>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Ingredient -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#Ingredient"/>
+    
+
+
+    <!-- http://example.org/restaurant-menu#MilkDerivedIngredient -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#MilkDerivedIngredient">
+        <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#AnimalDerivedIngredient"/>
+    </owl:Class>
 </rdf:RDF>
 
 
