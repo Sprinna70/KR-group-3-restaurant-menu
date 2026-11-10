@@ -44,7 +44,7 @@
 |hasIngredient|Relationship|Connects a dish or component to a direct or indirect ingredient|
 |IsIngredientOf|Relationship|Connects an ingredient to a dish|
 |OffersDish|Relationship|Connects a dish to a menu|
-||||
+|Tomato|Individual|Type of fruit/vegetable|
 ||||
 ||||
 ||||
