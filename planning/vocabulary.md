@@ -58,9 +58,10 @@
 |Cucumber|Individual|Type of vegetable|
 |Spinach|Individual|Type of vegetable|
 |Broccoli|Individual|Type of vegetable|
-||||
-||||
-||||
+|Salmon|Individual|Type of sea food|
+|Tuna|Individual|Type of sea food|
+|Crab|Individual|Type of shellfish|
+|Lobster|Individual|Type of shellfish|
 ||||
 ||||
 ||||
