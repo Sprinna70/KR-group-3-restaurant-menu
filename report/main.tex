@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+% Suggested structure, not an official course template.
+% Replace all prompts. Use pdfLaTeX; no external files are needed.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\newcommand{\prompt}[1]{\textcolor{gray}{\textit{[#1]}}}
+\newcommand{\concept}[1]{\mathsf{#1}}
+
+\title{Restaurant Menus and Ingredients\\
+\large Knowledge Representation --- Initial Project Report}
+\author{Group 3\\
+\small [Name 1, student number]\\
+\small [Name 2, student number]\\
+\small [Name 3, student number]\\
+\small Thomas Spreen, 2753530}
+\date{20 November 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+\prompt{Explain your domain, the purpose of the system, the intended user,
+and why logical reasoning is useful. State that you use OWL and identify
+your second formalism. This template assumes Datalog.}
+
+\subsection{Scope}
+\prompt{Specify which menus, dishes, ingredients, and relationships you
+model. Explain whether recipes are invented examples or taken from sources.
+Define whether containing milk includes milk-derived and indirect ingredients.}
+
+% A research question is optional according to the assignment.
+% If included, explain how you intend to investigate it.
+
+\section{Competency Questions}
+\prompt{Replace or extend this proposed list with your agreed questions.
+Keep stable identifiers for reference in the evaluation.}
+\begin{enumerate}[label=\textbf{CQ\arabic*.},leftmargin=*]
+\item Which dishes contain milk or milk-derived ingredients?
+\item Which dishes contain animal-derived ingredients?
+\item Which dishes are vegan?
+\item Which dishes contain an ingredient indirectly through a sauce?
+\item Which menus offer at least one vegan dish?
+\end{enumerate}
+
+\subsection{Example facts and expected answers}
+\prompt{Provide a small test case and expected answer for each question.
+These are expectations until you run the implementation.}
+
+\textbf{Illustrative test for CQ1 and CQ2.}
+Mashed potatoes contains butter. Butter is a milk-derived ingredient.
+Every milk-derived ingredient is an animal-derived ingredient.
+The expected answer to both questions includes mashed potatoes.
+
+\prompt{Add your other examples. For vegan dishes, explain how you
+establish sufficiently complete information about their ingredients.}
+
+\section{Vocabulary and Domain Model}
+\prompt{Describe your main classes, individuals, and relationships.
+The assignment suggests approximately 50--100 relevant terms.
+Include the complete vocabulary in the appendix or accompanying material
+as permitted by the submission instructions.}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+Term & Kind & Intended meaning \\
+\midrule
+Dish & Class & A prepared food item on a menu. \\
+Ingredient & Class & A component used in a dish. \\
+MilkDerivedIngredient & Class & An ingredient consisting of or made from animal milk. \\
+butter & Individual & The butter ingredient in the example data. \\
+hasDirectIngredient & Relationship & Connects a dish or component to an immediate ingredient. \\
+OffersDish & Relationship & Connects a menu to a dish it offers. \\
+\bottomrule
+\end{tabularx}
+\caption{Illustrative vocabulary entries. Adapt to your model.}
+\end{table}
+
+\subsection{Modelling decisions}
+\prompt{Explain your choices. Why are butter and cream individuals while
+Cheese is a class? Does each dish represent a particular recipe?
+How do direct and indirect ingredients differ? Use consistent names
+across the report and knowledge bases.}
+
+\section{Initial Formalization}
+\prompt{Clearly distinguish implemented features from proposed features.
+The initial report can describe formalization ideas and partial progress.}
+
+\subsection{OWL}
+\prompt{Identify your editor and reasoner if selected. Explain the
+classes, properties, individuals, and axioms you have implemented or plan
+to implement.}
+
+% These are illustrative proposals, not claims of completed implementation.
+An illustrative hierarchy is
+\[
+\begin{aligned}
+\concept{MilkDerivedIngredient}
+&\sqsubseteq \concept{AnimalDerivedIngredient},\\
+\concept{AnimalDerivedIngredient}
+&\sqsubseteq \concept{Ingredient}.
+\end{aligned}
+\]
+A proposed definition for a dish with a direct milk-derived ingredient is
+\[
+\begin{aligned}
+\concept{DishWithMilkIngredient} \equiv {}&
+\concept{Dish}\\
+&\sqcap \exists\,\concept{hasDirectIngredient}.
+\concept{MilkDerivedIngredient}.
+\end{aligned}
+\]
+\prompt{Explain the definition in your own words. Add the assertions for
+your example. Discuss how indirect ingredients will be handled if in scope.}
+
+\subsection{Datalog}
+\prompt{Describe facts and rules for the same domain. Identify the engine
+if selected. Include actual rule syntax once checked against that engine.
+State which parts are implemented.}
+
+\prompt{For example, explain a rule deriving that a milk-derived ingredient
+is animal-derived, and another identifying dishes with such ingredients.}
+
+\subsection{Worked reasoning example}
+\prompt{Show a useful inference step by step. Label an untested derivation
+as an expected inference. In the final report, demonstrate reasoning
+in both formalisms.}
+\begin{enumerate}
+\item \prompt{State the initial facts.}
+\item \prompt{Identify the applicable axiom or rule.}
+\item \prompt{Explain the intermediate conclusion.}
+\item \prompt{State the final conclusion and the competency question it answers.}
+\end{enumerate}
+
+\section{Evaluation Plan and Current Results}
+\prompt{Explain how you will test both formalisms using the same core facts.
+Include positive cases and relevant negative or incomplete-information cases.}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l X l l@{}}
+\toprule
+Question & Expected result for selected test & OWL & Datalog \\
+\midrule
+CQ1 & Mashed potatoes, in the butter example & Not tested & Not tested \\
+CQ2 & Mashed potatoes, in the butter example & Not tested & Not tested \\
+CQ3 & [Specify example and expected result] & Not tested & Not tested \\
+\bottomrule
+\end{tabularx}
+\caption{Evaluation template. Update statuses after testing.}
+\end{table}
+
+\prompt{Report results actually obtained. Explain unanswered questions and
+unexpected results. In OWL, absence from query results does not automatically
+establish a negative fact.}
+
+\section{Discussion and Remaining Work}
+\prompt{Discuss early advantages, limitations, and modelling difficulties.
+In the final report, compare the two formalisms using your implementation
+and evaluation. Support performance claims with evidence.}
+
+\subsection{Open questions}
+\prompt{Discuss unresolved issues such as complete ingredient information
+for vegan classifications or indirect ingredient relations. State what
+peer feedback would help.}
+
+\subsection{Plan for completion}
+\prompt{Give concrete tasks, owners, and target dates leading to the final
+submission on 4 December. Allow time for peer feedback, testing,
+and reviewing the report.}
+
+\section{Conclusion}
+\prompt{Summarize the goal, actual progress, and next steps.
+Match claims to completed work.}
+
+% Replace the entry below with sources actually consulted.
+% Use \cite{source} in the body where relevant.
+\begin{thebibliography}{9}
+\bibitem{source}
+\prompt{Author. Title. Year. Publication details or URL.
+Replace with an actual source used by your group.}
+\end{thebibliography}
+
+\appendix
+\section{Team Contributions}
+% A short contribution section is requested in each report.
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+Team member & Contribution to this version \\
+\midrule
+[Name 1] & [Work completed.] \\
+[Name 2] & [Work completed.] \\
+[Name 3] & [Work completed.] \\
+[Name 4, if applicable] & [Work completed.] \\
+\bottomrule
+\end{tabularx}
+
+\section{Complete Vocabulary}
+\prompt{Insert the full vocabulary or identify the accompanying file,
+following the submission instructions.}
+
+\section{Version History}
+% Screenshots are explicitly required for the FINAL submission.
+% Optional in the initial report unless Canvas specifies otherwise.
+\prompt{For the final submission, include readable screenshots covering
+the report, knowledge bases, and code. Record the repository location
+and how the history can be inspected if requested.}
+
+% Uncomment once an image exists at this path.
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=\textwidth]{figures/version-history.png}
+% \caption{Version history showing project development.}
+% \end{figure}
+
+\end{document}
+
