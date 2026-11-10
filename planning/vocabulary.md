@@ -50,7 +50,7 @@
 |Salt|Individual|Type of ingredient, used as seasoning|
 |Sugar|Individual|Type of ingredient, used as seasoning|
 |Garlic|Individual|Type of ingredient, used as seasoning(?)|
-||||
+|SharesIngredientsWith|Relationship|Connects one dish with another|
 ||||
 ||||
 ||||
