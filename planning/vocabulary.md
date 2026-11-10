@@ -45,11 +45,11 @@
 |IsIngredientOf|Relationship|Connects an ingredient to a dish|
 |OffersDish|Relationship|Connects a dish to a menu|
 |Tomato|Individual|Type of fruit/vegetable|
-||||
-||||
-||||
-||||
-||||
+|Potato|Individual|Type of fruit/vegetable|
+|Onion|Individual|Type of fruit/vegetable|
+|Salt|Individual|Type of ingredient, used as seasoning|
+|Sugar|Individual|Type of ingredient, used as seasoning|
+|Garlic|Individual|Type of ingredient, used as seasoning(?)|
 ||||
 ||||
 ||||
