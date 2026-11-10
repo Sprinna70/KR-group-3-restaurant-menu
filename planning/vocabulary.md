@@ -66,9 +66,9 @@
 |Chicken sandwich|Individual|Type of sandwich|
 |Tiramisu|Individual|Type of Dessert|
 |Chocolate pudding|Individual|Type of Dessert|
-||||
-||||
-||||
+|Lemon|Individual|Type of fruit|
+|Rice|Individual|Type of grain|
+|Bell peper / Paprika|Individual|Type of fruit/vegetable|
 ||||
 ||||
 ||||
