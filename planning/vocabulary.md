@@ -18,21 +18,24 @@
 |Starter|Class|A prepared food item offered as a starter on a menu|
 |VeganCompatibleIngredient|Class|An ingredient suitable for a vegan dish because it contains no animal-derived components
 |VeganDish|Class|A dish whose ingredients are all vegan-compatible, including ingredients within sauces and other components
+|Beef|Individual|Meat from cows|
 |butter|Individual|Milk-derived ingredient|
 |cheddar|Individual|Type of cheese|
+|Chicken|Individual|Meat from chickens|
+|Cow's milk|Individual|Milk from cows|
 |cream|Individual|Milk-derived ingredient|
 |egg|Individual|Animal-derived ingredient|
+|Goat's milk|Individual|Milk from goats|
 |gouda|Individual|Type of cheese|
+|Lamb|Individual|Meat from lambs|
 |mozzarella|Individual|Type of cheese|
 |parmesan|Individual|Type of cheese|
+|Pork|Individual|Meat from pigs|
+|Yogurt|Individual|Milk-derived ingredient|
 |hasDirectIngredient|Relationship|Connects a dish to an immediate ingredient|
 |hasIngredient|Relationship|Connects a dish or component to a direct or indirect ingredient|
-||||
-||||
-||||
-||||
-||||
-||||
+|IsIngredientOf|Relationship|Connects an ingredient to a dish|
+|OffersDish|Relationship|Connects a dish to a menu|
 ||||
 ||||
 ||||
