@@ -53,6 +53,8 @@
 |SharesIngredientsWith|Relationship|Connects one dish with another|
 |Lettuce|Individual|Type of vegetable|
 |Carrot|Individual|Type of vegetable|
+|hasVegetable|Relationship|Connects a dish to a vegetable ingredient|
+|hasMeat|Relationship|Connects a dish to a meat ingredient|
 ||||
 ||||
 ||||
