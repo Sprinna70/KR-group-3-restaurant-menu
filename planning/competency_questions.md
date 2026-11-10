@@ -68,9 +68,13 @@ Our domain is restaurant menus, dishes, and ingredients.
    - Vanilla pudding is a dessert.
    - Therefore, the dinner menu offers all three course types.
 
-1. **question**
+1. **Which dishes contain both meat and vegetables?**
 
     *Example:*
+   - Chicken salad contains chicken, lettuce, and tomatoes.
+   - Chicken is a meat ingredient.
+   - Lettuce and tomatoes are vegetables.
+   - Therefore, chicken salad contains both meat and vegetables.
 
 1. **question**
 
