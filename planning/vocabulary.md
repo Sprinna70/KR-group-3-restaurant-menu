@@ -55,9 +55,9 @@
 |Carrot|Individual|Type of vegetable|
 |hasVegetable|Relationship|Connects a dish to a vegetable ingredient|
 |hasMeat|Relationship|Connects a dish to a meat ingredient|
-||||
-||||
-||||
+|Cucumber|Individual|Type of vegetable|
+|Spinach|Individual|Type of vegetable|
+|Broccoli|Individual|Type of vegetable|
 ||||
 ||||
 ||||
