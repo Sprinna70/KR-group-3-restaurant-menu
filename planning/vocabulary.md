@@ -64,8 +64,8 @@
 |Lobster|Individual|Type of shellfish|
 |Cheese sandwich|Individual|Type of sandwich|
 |Chicken sandwich|Individual|Type of sandwich|
-||||
-||||
+|Tiramisu|Individual|Type of Dessert|
+|Chocolate pudding|Individual|Type of Desert|
 ||||
 ||||
 ||||
