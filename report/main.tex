@@ -1,28 +1,37 @@
-\documentclass[11pt,a4paper]{article}
-% Suggested structure, not an official course template.
-% Replace all prompts. Use pdfLaTeX; no external files are needed.
+\documentclass[runningheads]{llncs}
+% Adapted to the supplied course template (LLNCS 2.25).
+% Compile main.tex with pdfLaTeX. Replace grey prompts before submission.
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,enumitem,xcolor}
-\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
 \usepackage{graphicx}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.6em}
+\usepackage{booktabs,tabularx,array,enumitem,xcolor,microtype}
+\usepackage[hidelinks]{hyperref}
 \newcommand{\prompt}[1]{\textcolor{gray}{\textit{[#1]}}}
 \newcommand{\concept}[1]{\mathsf{#1}}
 
-\title{Restaurant Menus and Ingredients\\
-\large Knowledge Representation --- Initial Project Report}
-\author{Group 3\\
-\small [Name 1, student number]\\
-\small [Name 2, student number]\\
-\small [Name 3, student number]\\
-\small Thomas Spreen, 2753530}
-\date{20 November 2026}
-
 \begin{document}
+\title{Restaurant Menus and Ingredients}
+\subtitle{Knowledge Representation --- Initial Project Report}
+\titlerunning{Restaurant Menus and Ingredients}
+% Student numbers use the same author-field convention as the supplied template.
+\author{[Name 1]\orcidID{student number} \and
+[Name 2]\orcidID{student number} \and
+[Name 3]\orcidID{student number} \and
+Thomas Spreen\orcidID{2753530}}
+\authorrunning{Group 3}
+\institute{Vrije Universiteit, Amsterdam, the Netherlands\\
+Group 3 --- 20 November 2026}
 \maketitle
+
+\begin{abstract}
+\prompt{Write a 150--250 word summary of the domain, project goal,
+chosen formalisms, current progress, and planned evaluation.
+Describe only results that have actually been obtained.}
+\keywords{Knowledge representation \and OWL \and Datalog \and Restaurant menus.}
+\end{abstract}
 
 \section{Introduction}
 \prompt{Explain your domain, the purpose of the system, the intended user,
@@ -68,6 +77,7 @@ as permitted by the submission instructions.}
 
 \begin{table}[htbp]
 \centering
+\caption{Illustrative vocabulary entries. Adapt to your model.}
 \small
 \begin{tabularx}{\textwidth}{@{}l l X@{}}
 \toprule
@@ -81,7 +91,6 @@ hasDirectIngredient & Relationship & Connects a dish or component to an immediat
 OffersDish & Relationship & Connects a menu to a dish it offers. \\
 \bottomrule
 \end{tabularx}
-\caption{Illustrative vocabulary entries. Adapt to your model.}
 \end{table}
 
 \subsection{Modelling decisions}
@@ -102,20 +111,18 @@ to implement.}
 % These are illustrative proposals, not claims of completed implementation.
 An illustrative hierarchy is
 \[
-\begin{aligned}
-\concept{MilkDerivedIngredient}
-&\sqsubseteq \concept{AnimalDerivedIngredient},\\
-\concept{AnimalDerivedIngredient}
-&\sqsubseteq \concept{Ingredient}.
-\end{aligned}
+\begin{gathered}
+\concept{MilkDerivedIngredient}\sqsubseteq
+\concept{AnimalDerivedIngredient},\\
+\concept{AnimalDerivedIngredient}\sqsubseteq
+\concept{Ingredient}.
+\end{gathered}
 \]
 A proposed definition for a dish with a direct milk-derived ingredient is
 \[
 \begin{aligned}
-\concept{DishWithMilkIngredient} \equiv {}&
-\concept{Dish}\\
-&\sqcap \exists\,\concept{hasDirectIngredient}.
-\concept{MilkDerivedIngredient}.
+&\concept{DishWithMilkIngredient} \equiv\\
+&\quad \concept{Dish}\sqcap\exists\,\concept{hasDirectIngredient}.\concept{MilkDerivedIngredient}.
 \end{aligned}
 \]
 \prompt{Explain the definition in your own words. Add the assertions for
@@ -146,6 +153,7 @@ Include positive cases and relevant negative or incomplete-information cases.}
 
 \begin{table}[htbp]
 \centering
+\caption{Evaluation template. Update statuses after testing.}
 \small
 \begin{tabularx}{\textwidth}{@{}l X l l@{}}
 \toprule
@@ -156,7 +164,6 @@ CQ2 & Mashed potatoes, in the butter example & Not tested & Not tested \\
 CQ3 & [Specify example and expected result] & Not tested & Not tested \\
 \bottomrule
 \end{tabularx}
-\caption{Evaluation template. Update statuses after testing.}
 \end{table}
 
 \prompt{Report results actually obtained. Explain unanswered questions and
@@ -200,7 +207,7 @@ Team member & Contribution to this version \\
 [Name 1] & [Work completed.] \\
 [Name 2] & [Work completed.] \\
 [Name 3] & [Work completed.] \\
-[Name 4, if applicable] & [Work completed.] \\
+Thomas Spreen & [Work completed.] \\
 \bottomrule
 \end{tabularx}
 
