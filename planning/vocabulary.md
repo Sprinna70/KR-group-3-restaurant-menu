@@ -24,51 +24,51 @@
 |VeganDish|Class|A dish whose ingredients are all vegan-compatible, including ingredients within sauces and other components|
 |VegetarianDish|Class|A dish that contains no meat or seafood, directly or indirectly|
 |Beef|Individual|Meat from cows|
-|bread|Individual|Ingredient made from wheat flour|
-|butter|Individual|Milk-derived ingredient|
-|cheddar|Individual|Type of cheese|
+|Bell pepper / Paprika|Individual|Type of fruit/vegetable|
+|Bread|Individual|Ingredient made from wheat flour|
+|Broccoli|Individual|Type of vegetable|
+|Butter|Individual|Milk-derived ingredient|
+|Carrot|Individual|Type of vegetable|
+|Cheddar|Individual|Type of cheese|
+|Cheese sandwich|Individual|Type of sandwich|
 |Chicken|Individual|Meat from chickens|
+|Chicken sandwich|Individual|Type of sandwich|
+|Chocolate pudding|Individual|Type of Dessert|
 |Cow's milk|Individual|Milk from cows|
-|cream|Individual|Milk-derived ingredient|
-|egg|Individual|Animal-derived ingredient|
+|Crab|Individual|Type of shellfish|
+|Cream|Individual|Milk-derived ingredient|
+|Cucumber|Individual|Type of vegetable|
+|Egg|Individual|Animal-derived ingredient|
+|Garlic|Individual|Type of ingredient, used as seasoning(?)|
 |Goat's milk|Individual|Milk from goats|
-|gouda|Individual|Type of cheese|
+|Gouda|Individual|Type of cheese|
 |Lamb|Individual|Meat from lambs|
-|mozzarella|Individual|Type of cheese|
-|parmesan|Individual|Type of cheese|
+|Lemon|Individual|Type of fruit|
+|Lettuce|Individual|Type of vegetable|
+|Lobster|Individual|Type of shellfish|
+|Mozzarella|Individual|Type of cheese|
+|Onion|Individual|Type of fruit/vegetable|
+|Parmesan|Individual|Type of cheese|
 |Pork|Individual|Meat from pigs|
-|shrimp|Individual|Type of shellfish|
-|wheat flour|Individual|Gluten-containing ingredient|
+|Potato|Individual|Type of fruit/vegetable|
+|Rice|Individual|Type of grain|
+|Salmon|Individual|Type of sea food|
+|Salt|Individual|Type of ingredient, used as seasoning|
+|Shrimp|Individual|Type of shellfish|
+|Spinach|Individual|Type of vegetable|
+|Sugar|Individual|Type of ingredient, used as seasoning|
+|Tiramisu|Individual|Type of Dessert|
+|Tomato|Individual|Type of fruit/vegetable|
+|Tuna|Individual|Type of sea food|
+|Wheat flour|Individual|Gluten-containing ingredient|
 |Yogurt|Individual|Milk-derived ingredient|
 |hasDirectIngredient|Relationship|Connects a dish to an immediate ingredient|
 |hasIngredient|Relationship|Connects a dish or component to a direct or indirect ingredient|
+|hasMeat|Relationship|Connects a dish to a meat ingredient|
+|hasVegetable|Relationship|Connects a dish to a vegetable ingredient|
 |IsIngredientOf|Relationship|Connects an ingredient to a dish|
 |OffersDish|Relationship|Connects a dish to a menu|
-|Tomato|Individual|Type of fruit/vegetable|
-|Potato|Individual|Type of fruit/vegetable|
-|Onion|Individual|Type of fruit/vegetable|
-|Salt|Individual|Type of ingredient, used as seasoning|
-|Sugar|Individual|Type of ingredient, used as seasoning|
-|Garlic|Individual|Type of ingredient, used as seasoning(?)|
 |SharesIngredientsWith|Relationship|Connects one dish with another|
-|Lettuce|Individual|Type of vegetable|
-|Carrot|Individual|Type of vegetable|
-|hasVegetable|Relationship|Connects a dish to a vegetable ingredient|
-|hasMeat|Relationship|Connects a dish to a meat ingredient|
-|Cucumber|Individual|Type of vegetable|
-|Spinach|Individual|Type of vegetable|
-|Broccoli|Individual|Type of vegetable|
-|Salmon|Individual|Type of sea food|
-|Tuna|Individual|Type of sea food|
-|Crab|Individual|Type of shellfish|
-|Lobster|Individual|Type of shellfish|
-|Cheese sandwich|Individual|Type of sandwich|
-|Chicken sandwich|Individual|Type of sandwich|
-|Tiramisu|Individual|Type of Dessert|
-|Chocolate pudding|Individual|Type of Dessert|
-|Lemon|Individual|Type of fruit|
-|Rice|Individual|Type of grain|
-|Bell peper / Paprika|Individual|Type of fruit/vegetable|
 ||||
 ||||
 ||||
