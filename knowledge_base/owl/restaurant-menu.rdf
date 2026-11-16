@@ -9,30 +9,8 @@
      xmlns:default1="http://example.org/restaurant-menu#">
     <owl:Ontology rdf:about="http://example.org/restaurant-menu">
         <owl:versionIRI rdf:resource="http://example.org/restaurant-menu"/>
+        <rdfs:label xml:lang="en">Restaurant menus and ingredients</rdfs:label>
     </owl:Ontology>
-    
-
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Annotation properties
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-    
-
-
-    <!-- http://example.org/restaurant-menu#hasMeat -->
-
-    <owl:AnnotationProperty rdf:about="http://example.org/restaurant-menu#hasMeat"/>
-    
-
-
-    <!-- http://example.org/restaurant-menu#hasVegetable -->
-
-    <owl:AnnotationProperty rdf:about="http://example.org/restaurant-menu#hasVegetable"/>
     
 
 
@@ -51,6 +29,8 @@
 
     <owl:ObjectProperty rdf:about="http://example.org/restaurant-menu#IsIngredientOf">
         <owl:inverseOf rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+        <rdfs:comment xml:lang="en">Connects an ingredient to a dish or component containing it directly or indirectly; inverse of hasIngredient</rdfs:comment>
+        <rdfs:label xml:lang="en">IsIngredientOf</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -60,6 +40,21 @@
     <owl:ObjectProperty rdf:about="http://example.org/restaurant-menu#OffersDish">
         <rdfs:domain rdf:resource="http://example.org/restaurant-menu#Menu"/>
         <rdfs:range rdf:resource="http://example.org/restaurant-menu#Dish"/>
+        <rdfs:comment xml:lang="en">Connects a menu to a dish it offers</rdfs:comment>
+        <rdfs:label xml:lang="en">OffersDish</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/restaurant-menu#SharesIngredientsWith -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/restaurant-menu#SharesIngredientsWith">
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#hasDirectIngredient"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#isDirectIngredientOf"/>
+        </owl:propertyChainAxiom>
+        <rdfs:comment xml:lang="en">Connects entities sharing a direct ingredient; competency-question results select distinct dishes</rdfs:comment>
+        <rdfs:label xml:lang="en">SharesIngredientsWith</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -68,6 +63,7 @@
 
     <owl:ObjectProperty rdf:about="http://example.org/restaurant-menu#hasDirectIngredient">
         <rdfs:subPropertyOf rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+        <owl:inverseOf rdf:resource="http://example.org/restaurant-menu#isDirectIngredientOf"/>
         <rdfs:domain>
             <owl:Class>
                 <owl:unionOf rdf:parseType="Collection">
@@ -77,6 +73,8 @@
             </owl:Class>
         </rdfs:domain>
         <rdfs:range rdf:resource="http://example.org/restaurant-menu#Ingredient"/>
+        <rdfs:comment xml:lang="en">Connects a dish or compound ingredient to an immediate ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">hasDirectIngredient</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -94,6 +92,41 @@
             </owl:Class>
         </rdfs:domain>
         <rdfs:range rdf:resource="http://example.org/restaurant-menu#Ingredient"/>
+        <rdfs:comment xml:lang="en">Connects a dish or component to a direct or indirect ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">hasIngredient</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/restaurant-menu#hasMeat -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/restaurant-menu#hasMeat">
+        <rdfs:subPropertyOf rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+        <rdfs:domain rdf:resource="http://example.org/restaurant-menu#Dish"/>
+        <rdfs:range rdf:resource="http://example.org/restaurant-menu#Meat"/>
+        <rdfs:comment xml:lang="en">Connects a dish to a meat ingredient; a specialized subproperty of hasIngredient</rdfs:comment>
+        <rdfs:label xml:lang="en">hasMeat</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/restaurant-menu#hasVegetable -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/restaurant-menu#hasVegetable">
+        <rdfs:subPropertyOf rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+        <rdfs:domain rdf:resource="http://example.org/restaurant-menu#Dish"/>
+        <rdfs:range rdf:resource="http://example.org/restaurant-menu#Vegetable"/>
+        <rdfs:comment xml:lang="en">Connects a dish to a vegetable ingredient; a specialized subproperty of hasIngredient</rdfs:comment>
+        <rdfs:label xml:lang="en">hasVegetable</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/restaurant-menu#isDirectIngredientOf -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/restaurant-menu#isDirectIngredientOf">
+        <rdfs:comment xml:lang="en">Inverse of hasDirectIngredient; connects an ingredient to an entity using it immediately</rdfs:comment>
+        <rdfs:label xml:lang="en">isDirectIngredientOf</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -113,6 +146,39 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#AnimalDerivedIngredient">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Ingredient"/>
+        <owl:disjointWith rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdfs:comment xml:lang="en">An ingredient obtained from animals</rdfs:comment>
+        <rdfs:label xml:lang="en">AnimalDerivedIngredient</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#AnimalIngredientStarter -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#AnimalIngredientStarter">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/restaurant-menu#Starter"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://example.org/restaurant-menu#AnimalDerivedIngredient"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A starter with some animal-derived ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">AnimalIngredientStarter</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#BreakfastMenu -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#BreakfastMenu">
+        <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Menu"/>
+        <rdfs:comment xml:lang="en">A collection of breakfast dishes offered together</rdfs:comment>
+        <rdfs:label xml:lang="en">BreakfastMenu</rdfs:label>
     </owl:Class>
     
 
@@ -121,6 +187,59 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#Cheese">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#MilkDerivedIngredient"/>
+        <rdfs:comment xml:lang="en">A milk-derived ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">Cheese</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#CheeseDish -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#CheeseDish">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/restaurant-menu#Dish"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://example.org/restaurant-menu#Cheese"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A dish with some direct or indirect cheese ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">CheeseDish</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#DairyOrEggDish -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#DairyOrEggDish">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/restaurant-menu#Dish"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:unionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://example.org/restaurant-menu#MilkDerivedIngredient"/>
+                                    <owl:Class>
+                                        <owl:oneOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://example.org/restaurant-menu#Egg"/>
+                                        </owl:oneOf>
+                                    </owl:Class>
+                                </owl:unionOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A dish containing a milk-derived ingredient or the named Egg ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">DairyOrEggDish</rdfs:label>
     </owl:Class>
     
 
@@ -129,13 +248,28 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#Dessert">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Dish"/>
+        <rdfs:comment xml:lang="en">A prepared food item offered as a dessert on a menu</rdfs:comment>
+        <rdfs:label xml:lang="en">Dessert</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#DinnerMenu -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#DinnerMenu">
+        <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Menu"/>
+        <rdfs:comment xml:lang="en">A collection of dinner dishes offered together</rdfs:comment>
+        <rdfs:label xml:lang="en">DinnerMenu</rdfs:label>
     </owl:Class>
     
 
 
     <!-- http://example.org/restaurant-menu#Dish -->
 
-    <owl:Class rdf:about="http://example.org/restaurant-menu#Dish"/>
+    <owl:Class rdf:about="http://example.org/restaurant-menu#Dish">
+        <rdfs:comment xml:lang="en">A prepared food item offered on a menu</rdfs:comment>
+        <rdfs:label xml:lang="en">Dish</rdfs:label>
+    </owl:Class>
     
 
 
@@ -153,6 +287,8 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A dish with some direct or indirect animal-derived ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">DishWithAnimalIngredient</rdfs:label>
     </owl:Class>
     
 
@@ -171,13 +307,28 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A dish with some direct or indirect milk-derived ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">DishWithMilkIngredient</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#GlutenContainingIngredient -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#GlutenContainingIngredient">
+        <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Ingredient"/>
+        <rdfs:comment xml:lang="en">An ingredient that contains gluten, such as wheat flour</rdfs:comment>
+        <rdfs:label xml:lang="en">GlutenContainingIngredient</rdfs:label>
     </owl:Class>
     
 
 
     <!-- http://example.org/restaurant-menu#Ingredient -->
 
-    <owl:Class rdf:about="http://example.org/restaurant-menu#Ingredient"/>
+    <owl:Class rdf:about="http://example.org/restaurant-menu#Ingredient">
+        <rdfs:comment xml:lang="en">A food component used in a dish</rdfs:comment>
+        <rdfs:label xml:lang="en">Ingredient</rdfs:label>
+    </owl:Class>
     
 
 
@@ -185,6 +336,8 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#LunchMenu">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Menu"/>
+        <rdfs:comment xml:lang="en">A collection of lunch dishes offered together</rdfs:comment>
+        <rdfs:label xml:lang="en">LunchMenu</rdfs:label>
     </owl:Class>
     
 
@@ -193,6 +346,8 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#MainCourse">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Dish"/>
+        <rdfs:comment xml:lang="en">A prepared food item offered as a main course on a menu</rdfs:comment>
+        <rdfs:label xml:lang="en">MainCourse</rdfs:label>
     </owl:Class>
     
 
@@ -201,13 +356,62 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#Meat">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#AnimalDerivedIngredient"/>
+        <rdfs:comment xml:lang="en">Animal flesh used as food; a subclass of AnimalDerivedIngredient; land-animal meat and seafood may overlap under this broad definition</rdfs:comment>
+        <rdfs:label xml:lang="en">Meat</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#MeatAndVegetableDish -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#MeatAndVegetableDish">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/restaurant-menu#Dish"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://example.org/restaurant-menu#Meat"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://example.org/restaurant-menu#Vegetable"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A dish containing both a Meat ingredient and a Vegetable ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">MeatAndVegetableDish</rdfs:label>
     </owl:Class>
     
 
 
     <!-- http://example.org/restaurant-menu#Menu -->
 
-    <owl:Class rdf:about="http://example.org/restaurant-menu#Menu"/>
+    <owl:Class rdf:about="http://example.org/restaurant-menu#Menu">
+        <rdfs:comment xml:lang="en">A collection of dishes offered together</rdfs:comment>
+        <rdfs:label xml:lang="en">Menu</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#MenuWithVeganOption -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#MenuWithVeganOption">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/restaurant-menu#Menu"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#OffersDish"/>
+                        <owl:someValuesFrom rdf:resource="http://example.org/restaurant-menu#VeganDish"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A menu offering at least one VeganDish</rdfs:comment>
+        <rdfs:label xml:lang="en">MenuWithVeganOption</rdfs:label>
+    </owl:Class>
     
 
 
@@ -215,6 +419,8 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#MilkDerivedIngredient">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#AnimalDerivedIngredient"/>
+        <rdfs:comment xml:lang="en">An ingredient consisting of or made from animal milk; a subclass of AnimalDerivedIngredient</rdfs:comment>
+        <rdfs:label xml:lang="en">MilkDerivedIngredient</rdfs:label>
     </owl:Class>
     
 
@@ -223,6 +429,8 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#Salad">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Dish"/>
+        <rdfs:comment xml:lang="en">A food item mainly consisting of greens</rdfs:comment>
+        <rdfs:label xml:lang="en">Salad</rdfs:label>
     </owl:Class>
     
 
@@ -231,6 +439,8 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#Sandwich">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Dish"/>
+        <rdfs:comment xml:lang="en">A food item where the food is served between two slices of bread</rdfs:comment>
+        <rdfs:label xml:lang="en">Sandwich</rdfs:label>
     </owl:Class>
     
 
@@ -239,6 +449,8 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#Sauce">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Ingredient"/>
+        <rdfs:comment xml:lang="en">A compound ingredient used in a dish; subclass of Ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">Sauce</rdfs:label>
     </owl:Class>
     
 
@@ -247,6 +459,8 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#Seafood">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#AnimalDerivedIngredient"/>
+        <rdfs:comment xml:lang="en">An ingredient obtained from fish or shellfish; a subclass of AnimalDerivedIngredient</rdfs:comment>
+        <rdfs:label xml:lang="en">Seafood</rdfs:label>
     </owl:Class>
     
 
@@ -255,6 +469,8 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#Shellfish">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Seafood"/>
+        <rdfs:comment xml:lang="en">Seafood obtained from crustaceans or molluscs; a subclass of Seafood</rdfs:comment>
+        <rdfs:label xml:lang="en">Shellfish</rdfs:label>
     </owl:Class>
     
 
@@ -263,6 +479,8 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#SideDish">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Dish"/>
+        <rdfs:comment xml:lang="en">A prepared food item offered as a side dish on a menu</rdfs:comment>
+        <rdfs:label xml:lang="en">SideDish</rdfs:label>
     </owl:Class>
     
 
@@ -271,6 +489,8 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#Soup">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Dish"/>
+        <rdfs:comment xml:lang="en">A liquid food item served in a bowl</rdfs:comment>
+        <rdfs:label xml:lang="en">Soup</rdfs:label>
     </owl:Class>
     
 
@@ -279,6 +499,117 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#Starter">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Dish"/>
+        <rdfs:comment xml:lang="en">A prepared food item offered as a starter on a menu</rdfs:comment>
+        <rdfs:label xml:lang="en">Starter</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#ThreeCourseMenu -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#ThreeCourseMenu">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/restaurant-menu#Menu"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#OffersDish"/>
+                        <owl:someValuesFrom rdf:resource="http://example.org/restaurant-menu#Dessert"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#OffersDish"/>
+                        <owl:someValuesFrom rdf:resource="http://example.org/restaurant-menu#MainCourse"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#OffersDish"/>
+                        <owl:someValuesFrom rdf:resource="http://example.org/restaurant-menu#Starter"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A menu offering a starter, a main course, and a dessert</rdfs:comment>
+        <rdfs:label xml:lang="en">ThreeCourseMenu</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#ThreeIngredientDish -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#ThreeIngredientDish">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/restaurant-menu#Dish"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#hasDirectIngredient"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">3</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="http://example.org/restaurant-menu#Ingredient"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A dish with at least three distinct direct ingredients</rdfs:comment>
+        <rdfs:label xml:lang="en">ThreeIngredientDish</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#TomatoDish -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#TomatoDish">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/restaurant-menu#Dish"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://example.org/restaurant-menu#Tomato"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A dish containing the named Tomato ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">TomatoDish</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#VeganCompatibleIngredient -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#VeganCompatibleIngredient">
+        <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Ingredient"/>
+        <rdfs:comment xml:lang="en">An ingredient explicitly established to be vegan-compatible, including all components; disjoint with AnimalDerivedIngredient</rdfs:comment>
+        <rdfs:label xml:lang="en">VeganCompatibleIngredient</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#VeganDish -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#VeganDish">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/restaurant-menu#Dish"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+                        <owl:allValuesFrom rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A dish with at least one ingredient whose direct and indirect ingredients are all explicitly established to be vegan-compatible</rdfs:comment>
+        <rdfs:label xml:lang="en">VeganDish</rdfs:label>
     </owl:Class>
     
 
@@ -287,6 +618,43 @@
 
     <owl:Class rdf:about="http://example.org/restaurant-menu#Vegetable">
         <rdfs:subClassOf rdf:resource="http://example.org/restaurant-menu#Ingredient"/>
+        <rdfs:comment xml:lang="en">A culinary vegetable ingredient; record its vegan-compatible classification explicitly</rdfs:comment>
+        <rdfs:label xml:lang="en">Vegetable</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/restaurant-menu#VegetarianDish -->
+
+    <owl:Class rdf:about="http://example.org/restaurant-menu#VegetarianDish">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/restaurant-menu#Dish"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+                        <owl:someValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+                        <owl:allValuesFrom>
+                            <owl:Class>
+                                <owl:complementOf>
+                                    <owl:Class>
+                                        <owl:unionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://example.org/restaurant-menu#Meat"/>
+                                            <rdf:Description rdf:about="http://example.org/restaurant-menu#Seafood"/>
+                                        </owl:unionOf>
+                                    </owl:Class>
+                                </owl:complementOf>
+                            </owl:Class>
+                        </owl:allValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A dish with at least one ingredient whose direct and indirect ingredients exclude Meat and Seafood under the project definition</rdfs:comment>
+        <rdfs:label xml:lang="en">VegetarianDish</rdfs:label>
     </owl:Class>
     
 
@@ -302,10 +670,33 @@
     
 
 
+    <!-- http://example.org/restaurant-menu#Basil -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Basil">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdfs:comment xml:lang="en">A vegan-compatible basil ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">Basil</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
     <!-- http://example.org/restaurant-menu#Beef -->
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Beef">
         <rdf:type rdf:resource="http://example.org/restaurant-menu#Meat"/>
+        <rdfs:comment xml:lang="en">Meat from cows</rdfs:comment>
+        <rdfs:label xml:lang="en">Beef</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Bell_pepperOrPaprika -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Bell_pepperOrPaprika">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Vegetable"/>
+        <rdfs:comment xml:lang="en">Type of fruit/vegetable</rdfs:comment>
+        <rdfs:label xml:lang="en">Bell pepper / Paprika</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -313,7 +704,20 @@
     <!-- http://example.org/restaurant-menu#Bread -->
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Bread">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#GlutenContainingIngredient"/>
         <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Wheat_flour"/>
+        <rdfs:label xml:lang="en">Bread</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Broccoli -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Broccoli">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Vegetable"/>
+        <rdfs:comment xml:lang="en">Type of vegetable</rdfs:comment>
+        <rdfs:label xml:lang="en">Broccoli</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -322,6 +726,19 @@
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Butter">
         <rdf:type rdf:resource="http://example.org/restaurant-menu#MilkDerivedIngredient"/>
+        <rdfs:comment xml:lang="en">Milk-derived ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">Butter</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Carrot -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Carrot">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Vegetable"/>
+        <rdfs:comment xml:lang="en">Type of vegetable</rdfs:comment>
+        <rdfs:label xml:lang="en">Carrot</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -330,6 +747,20 @@
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Cheddar">
         <rdf:type rdf:resource="http://example.org/restaurant-menu#Cheese"/>
+        <rdfs:comment xml:lang="en">Type of cheese</rdfs:comment>
+        <rdfs:label xml:lang="en">Cheddar</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Cheese_omelette -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Cheese_omelette">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#MainCourse"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Cheddar"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Egg"/>
+        <rdfs:comment xml:lang="en">A selected Dish individual containing Egg and Cheddar</rdfs:comment>
+        <rdfs:label xml:lang="en">Cheese omelette</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -341,6 +772,8 @@
         <rdf:type rdf:resource="http://example.org/restaurant-menu#Sandwich"/>
         <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Bread"/>
         <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Cheddar"/>
+        <rdfs:comment xml:lang="en">Type of sandwich</rdfs:comment>
+        <rdfs:label xml:lang="en">Cheese sandwich</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -349,6 +782,25 @@
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Chicken">
         <rdf:type rdf:resource="http://example.org/restaurant-menu#Meat"/>
+        <rdfs:comment xml:lang="en">Meat from chickens</rdfs:comment>
+        <rdfs:label xml:lang="en">Chicken</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Chicken_salad -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Chicken_salad">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#MainCourse"/>
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Salad"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Chicken"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Lettuce"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Tomato"/>
+        <hasMeat rdf:resource="http://example.org/restaurant-menu#Chicken"/>
+        <hasVegetable rdf:resource="http://example.org/restaurant-menu#Lettuce"/>
+        <hasVegetable rdf:resource="http://example.org/restaurant-menu#Tomato"/>
+        <rdfs:comment xml:lang="en">A selected Salad individual containing Chicken, Lettuce, and Tomato</rdfs:comment>
+        <rdfs:label xml:lang="en">Chicken salad</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -363,6 +815,40 @@
         <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Lettuce"/>
         <hasMeat rdf:resource="http://example.org/restaurant-menu#Chicken"/>
         <hasVegetable rdf:resource="http://example.org/restaurant-menu#Lettuce"/>
+        <rdfs:comment xml:lang="en">Type of sandwich</rdfs:comment>
+        <rdfs:label xml:lang="en">Chicken sandwich</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Chocolate_pudding -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Chocolate_pudding">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Dessert"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Cows_milk"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Sugar"/>
+        <rdfs:comment xml:lang="en">Type of Dessert</rdfs:comment>
+        <rdfs:label xml:lang="en">Chocolate pudding</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Cows_milk -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Cows_milk">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#MilkDerivedIngredient"/>
+        <rdfs:comment xml:lang="en">Milk from cows</rdfs:comment>
+        <rdfs:label xml:lang="en">Cow&apos;s milk</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Crab -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Crab">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Shellfish"/>
+        <rdfs:comment xml:lang="en">Type of shellfish</rdfs:comment>
+        <rdfs:label xml:lang="en">Crab</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -371,6 +857,8 @@
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Cream">
         <rdf:type rdf:resource="http://example.org/restaurant-menu#MilkDerivedIngredient"/>
+        <rdfs:comment xml:lang="en">Milk-derived ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">Cream</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -380,6 +868,105 @@
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Cream_sauce">
         <rdf:type rdf:resource="http://example.org/restaurant-menu#Sauce"/>
         <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Cream"/>
+        <rdfs:label xml:lang="en">Cream sauce</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Cucumber -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Cucumber">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Vegetable"/>
+        <rdfs:comment xml:lang="en">Type of vegetable</rdfs:comment>
+        <rdfs:label xml:lang="en">Cucumber</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Egg -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Egg">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#AnimalDerivedIngredient"/>
+        <rdfs:comment xml:lang="en">Animal-derived ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">Egg</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Example_dinner_menu -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Example_dinner_menu">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#DinnerMenu"/>
+        <OffersDish rdf:resource="http://example.org/restaurant-menu#Mushroom_pasta"/>
+        <OffersDish rdf:resource="http://example.org/restaurant-menu#Tomato_soup"/>
+        <OffersDish rdf:resource="http://example.org/restaurant-menu#Vanilla_pudding"/>
+        <rdfs:comment xml:lang="en">A DinnerMenu individual offering Tomato soup, Mushroom pasta, and Vanilla pudding</rdfs:comment>
+        <rdfs:label xml:lang="en">Example dinner menu</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Example_lunch_menu -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Example_lunch_menu">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#LunchMenu"/>
+        <OffersDish rdf:resource="http://example.org/restaurant-menu#Cheese_sandwich"/>
+        <OffersDish rdf:resource="http://example.org/restaurant-menu#Chicken_salad"/>
+        <OffersDish rdf:resource="http://example.org/restaurant-menu#Tomato_salad"/>
+        <rdfs:comment xml:lang="en">A LunchMenu individual offering Tomato salad</rdfs:comment>
+        <rdfs:label xml:lang="en">Example lunch menu</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Garlic -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Garlic">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Vegetable"/>
+        <rdfs:comment xml:lang="en">A vegan-compatible garlic ingredient used for seasoning</rdfs:comment>
+        <rdfs:label xml:lang="en">Garlic</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Goats_milk -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Goats_milk">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#MilkDerivedIngredient"/>
+        <rdfs:comment xml:lang="en">Milk from goats</rdfs:comment>
+        <rdfs:label xml:lang="en">Goat&apos;s milk</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Gouda -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Gouda">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Cheese"/>
+        <rdfs:comment xml:lang="en">Type of cheese</rdfs:comment>
+        <rdfs:label xml:lang="en">Gouda</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Lamb -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Lamb">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Meat"/>
+        <rdfs:comment xml:lang="en">Meat from lambs</rdfs:comment>
+        <rdfs:label xml:lang="en">Lamb</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Lemon -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Lemon">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdfs:comment xml:lang="en">Type of fruit</rdfs:comment>
+        <rdfs:label xml:lang="en">Lemon</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -387,7 +974,20 @@
     <!-- http://example.org/restaurant-menu#Lettuce -->
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Lettuce">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
         <rdf:type rdf:resource="http://example.org/restaurant-menu#Vegetable"/>
+        <rdfs:comment xml:lang="en">Type of vegetable</rdfs:comment>
+        <rdfs:label xml:lang="en">Lettuce</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Lobster -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Lobster">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Shellfish"/>
+        <rdfs:comment xml:lang="en">Type of shellfish</rdfs:comment>
+        <rdfs:label xml:lang="en">Lobster</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -400,6 +1000,7 @@
         <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Potato"/>
         <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Salt"/>
         <hasVegetable rdf:resource="http://example.org/restaurant-menu#Potato"/>
+        <rdfs:label xml:lang="en">Mashed potatoes</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -408,6 +1009,8 @@
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Mozzarella">
         <rdf:type rdf:resource="http://example.org/restaurant-menu#Cheese"/>
+        <rdfs:comment xml:lang="en">Type of cheese</rdfs:comment>
+        <rdfs:label xml:lang="en">Mozzarella</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -417,6 +1020,17 @@
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Mushroom_pasta">
         <rdf:type rdf:resource="http://example.org/restaurant-menu#MainCourse"/>
         <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Cream_sauce"/>
+        <rdfs:label xml:lang="en">Mushroom pasta</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Olive_oil -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Olive_oil">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdfs:comment xml:lang="en">A vegan-compatible olive-oil ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">Olive oil</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -424,7 +1038,10 @@
     <!-- http://example.org/restaurant-menu#Onion -->
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Onion">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
         <rdf:type rdf:resource="http://example.org/restaurant-menu#Vegetable"/>
+        <rdfs:comment xml:lang="en">Type of fruit/vegetable</rdfs:comment>
+        <rdfs:label xml:lang="en">Onion</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -433,6 +1050,18 @@
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Parmesan">
         <rdf:type rdf:resource="http://example.org/restaurant-menu#Cheese"/>
+        <rdfs:comment xml:lang="en">A milk-derived cheese ingredient; vegetarian suitability requires checking the selected recipe or product</rdfs:comment>
+        <rdfs:label xml:lang="en">Parmesan</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Pork -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Pork">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Meat"/>
+        <rdfs:comment xml:lang="en">Meat from pigs</rdfs:comment>
+        <rdfs:label xml:lang="en">Pork</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -440,7 +1069,20 @@
     <!-- http://example.org/restaurant-menu#Potato -->
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Potato">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
         <rdf:type rdf:resource="http://example.org/restaurant-menu#Vegetable"/>
+        <rdfs:comment xml:lang="en">Type of fruit/vegetable</rdfs:comment>
+        <rdfs:label xml:lang="en">Potato</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Rice -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Rice">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdfs:comment xml:lang="en">Type of grain</rdfs:comment>
+        <rdfs:label xml:lang="en">Rice</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -449,13 +1091,19 @@
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Salmon">
         <rdf:type rdf:resource="http://example.org/restaurant-menu#Seafood"/>
+        <rdfs:comment xml:lang="en">Type of sea food</rdfs:comment>
+        <rdfs:label xml:lang="en">Salmon</rdfs:label>
     </owl:NamedIndividual>
     
 
 
     <!-- http://example.org/restaurant-menu#Salt -->
 
-    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Salt"/>
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Salt">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdfs:comment xml:lang="en">Type of ingredient, used as seasoning</rdfs:comment>
+        <rdfs:label xml:lang="en">Salt</rdfs:label>
+    </owl:NamedIndividual>
     
 
 
@@ -463,6 +1111,42 @@
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Shrimp">
         <rdf:type rdf:resource="http://example.org/restaurant-menu#Shellfish"/>
+        <rdfs:comment xml:lang="en">Type of shellfish</rdfs:comment>
+        <rdfs:label xml:lang="en">Shrimp</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Spinach -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Spinach">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Vegetable"/>
+        <rdfs:comment xml:lang="en">Type of vegetable</rdfs:comment>
+        <rdfs:label xml:lang="en">Spinach</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Sugar -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Sugar">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdfs:comment xml:lang="en">Type of ingredient, used as seasoning</rdfs:comment>
+        <rdfs:label xml:lang="en">Sugar</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Tiramisu -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Tiramisu">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Dessert"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Cream"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Egg"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Sugar"/>
+        <rdfs:comment xml:lang="en">Type of Dessert</rdfs:comment>
+        <rdfs:label xml:lang="en">Tiramisu</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -470,7 +1154,39 @@
     <!-- http://example.org/restaurant-menu#Tomato -->
 
     <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Tomato">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
         <rdf:type rdf:resource="http://example.org/restaurant-menu#Vegetable"/>
+        <rdfs:comment xml:lang="en">Type of fruit/vegetable</rdfs:comment>
+        <rdfs:label xml:lang="en">Tomato</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Tomato_salad -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Tomato_salad">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Salad"/>
+        <rdf:type>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/restaurant-menu#hasIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://example.org/restaurant-menu#Basil"/>
+                            <rdf:Description rdf:about="http://example.org/restaurant-menu#Olive_oil"/>
+                            <rdf:Description rdf:about="http://example.org/restaurant-menu#Salt"/>
+                            <rdf:Description rdf:about="http://example.org/restaurant-menu#Tomato"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdf:type>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Basil"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Olive_oil"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Salt"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Tomato"/>
+        <hasVegetable rdf:resource="http://example.org/restaurant-menu#Tomato"/>
+        <rdfs:label xml:lang="en">Tomato salad</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -486,13 +1202,50 @@
         <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Tomato"/>
         <hasVegetable rdf:resource="http://example.org/restaurant-menu#Onion"/>
         <hasVegetable rdf:resource="http://example.org/restaurant-menu#Tomato"/>
+        <rdfs:label xml:lang="en">Tomato soup</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Tuna -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Tuna">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Seafood"/>
+        <rdfs:comment xml:lang="en">Type of sea food</rdfs:comment>
+        <rdfs:label xml:lang="en">Tuna</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Vanilla_pudding -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Vanilla_pudding">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#Dessert"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Cows_milk"/>
+        <hasDirectIngredient rdf:resource="http://example.org/restaurant-menu#Sugar"/>
+        <rdfs:label xml:lang="en">Vanilla pudding</rdfs:label>
     </owl:NamedIndividual>
     
 
 
     <!-- http://example.org/restaurant-menu#Wheat_flour -->
 
-    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Wheat_flour"/>
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Wheat_flour">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#GlutenContainingIngredient"/>
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#VeganCompatibleIngredient"/>
+        <rdfs:comment xml:lang="en">Gluten-containing ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">Wheat flour</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/restaurant-menu#Yogurt -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/restaurant-menu#Yogurt">
+        <rdf:type rdf:resource="http://example.org/restaurant-menu#MilkDerivedIngredient"/>
+        <rdfs:comment xml:lang="en">Milk-derived ingredient</rdfs:comment>
+        <rdfs:label xml:lang="en">Yogurt</rdfs:label>
+    </owl:NamedIndividual>
     
 
 
@@ -511,6 +1264,62 @@
             <rdf:Description rdf:about="http://example.org/restaurant-menu#Ingredient"/>
             <rdf:Description rdf:about="http://example.org/restaurant-menu#Menu"/>
         </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Basil"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Beef"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Bell_pepperOrPaprika"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Bread"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Broccoli"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Butter"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Carrot"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Cheddar"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Cheese_omelette"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Cheese_sandwich"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Chicken"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Chicken_salad"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Chicken_sandwich"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Chocolate_pudding"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Cows_milk"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Crab"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Cream"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Cream_sauce"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Cucumber"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Egg"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Example_dinner_menu"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Example_lunch_menu"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Garlic"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Goats_milk"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Gouda"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Lamb"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Lemon"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Lettuce"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Lobster"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Mashed_potatoes"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Mozzarella"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Mushroom_pasta"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Olive_oil"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Onion"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Parmesan"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Pork"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Potato"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Rice"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Salmon"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Salt"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Shrimp"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Spinach"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Sugar"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Tiramisu"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Tomato"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Tomato_salad"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Tomato_soup"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Tuna"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Vanilla_pudding"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Wheat_flour"/>
+            <rdf:Description rdf:about="http://example.org/restaurant-menu#Yogurt"/>
+        </owl:distinctMembers>
     </rdf:Description>
 </rdf:RDF>
 
