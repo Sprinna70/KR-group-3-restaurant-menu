@@ -7,7 +7,7 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Mashed potatoes.
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned Mashed potatoes on the isolated fixture. Full knowledge base: Cheese omelette, Cheese sandwich, Chocolate pudding, Mashed potatoes, Mushroom pasta, Tiramisu, Tomato soup, Vanilla pudding.
 
 1. **Which dishes contain animal-derived ingredients?**
    *Example:*
@@ -17,7 +17,7 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Tomato soup.
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned Tomato soup on the isolated fixture. Full knowledge base: the 8 dishes of CQ1 plus Chicken salad and Chicken sandwich.
 
 1. **Which dishes are vegan?**
    *Example:*
@@ -27,7 +27,7 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Tomato salad.
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned Tomato salad on the isolated fixture and on the full knowledge base. It is the only dish with a closure axiom.
 
 1. **Which dishes contain cheese?**
    *Example:*
@@ -37,7 +37,7 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Cheese sandwich.
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned Cheese sandwich on the isolated fixture. Full knowledge base: Cheese omelette, Cheese sandwich.
 
 1. **Which dishes contain milk-derived ingredients indirectly through another ingredient?**
    *Example:*
@@ -48,7 +48,7 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Mushroom pasta.
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned Mushroom pasta on the isolated fixture and on the full knowledge base.
 
 1. **Which menus offer at least one vegan dish?**
    *Example:*
@@ -59,7 +59,7 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Example lunch menu.
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned Example lunch menu on the isolated fixture and on the full knowledge base.
 
 1. **Which starters contain animal-derived ingredients?**
    *Example:*
@@ -71,7 +71,7 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Tomato soup.
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned Tomato soup on the isolated fixture and on the full knowledge base.
 
 1. **Which dishes share at least one direct ingredient?**
    *Example:*
@@ -81,7 +81,7 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Cheese sandwich and Cheese omelette (a pair of distinct dishes).
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned {Cheese omelette, Cheese sandwich} on the isolated fixture. Full knowledge base: 13 unordered pairs of distinct dishes (see `evaluation/results/integrated.txt`). Self-pairs and non-dish pairs are filtered out.
 
 1. **Which menus offer a starter, a main course, and a dessert?**
    *Example:*
@@ -93,7 +93,7 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Example dinner menu.
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned Example dinner menu on the isolated fixture and on the full knowledge base.
 
 1. **Which dishes contain both meat and vegetables?**
    *Example:*
@@ -104,7 +104,7 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Chicken salad.
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned Chicken salad on the isolated fixture. Full knowledge base: Chicken salad, Chicken sandwich.
 
 1. **Which dishes contain at least three different direct ingredients?**
    *Example:*
@@ -114,7 +114,7 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Tomato salad.
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned Tomato salad on the isolated fixture. Full knowledge base: Chicken salad, Chicken sandwich, Mashed potatoes, Tiramisu, Tomato salad, Tomato soup.
 
 1. **Which dishes are vegetarian under our project definition?**
    *Example:*
@@ -124,7 +124,7 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Tomato salad.
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned Tomato salad on the isolated fixture and on the full knowledge base. Other dishes without meat or seafood (e.g. Tomato soup) are neither entailed vegetarian nor entailed non-vegetarian, because they have no closure axiom.
 
 1. **Which dishes contain dairy ingredients or egg?**
    *Example:*
@@ -134,7 +134,7 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Cheese omelette.
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned Cheese omelette on the isolated fixture. Full knowledge base: the same 8 dishes as CQ1.
 
 1. **Which dishes contain the specific ingredient Tomato?**
    *Example:*
@@ -143,4 +143,4 @@ Our domain is restaurant menus, dishes, and ingredients.
 
    *Expected answer for this isolated example:* Tomato salad and Chicken salad.
 
-   *Actual result:* Not tested.
+   *Actual result (OWL, HermiT 1.4.5, 22 Nov 2026):* Pass. HermiT returned Chicken salad and Tomato salad on the isolated fixture. Full knowledge base: Chicken salad, Tomato salad, Tomato soup.
