@@ -1,0 +1,18 @@
+TIMING rep=0 load=370.2 consistency=250.7 classify=1211.2 queries=229.7
+METRICS axioms=440 logical=165 classes=36 objprops=8 individuals=51 abox=114 tbox=44 rbox=7
+CONSISTENT true
+UNSATISFIABLE []
+ANSWER CQ1 [Cheese_omelette, Cheese_sandwich, Chocolate_pudding, Mashed_potatoes, Mushroom_pasta, Tiramisu, Tomato_soup, Vanilla_pudding]
+ANSWER CQ2 [Cheese_omelette, Cheese_sandwich, Chicken_salad, Chicken_sandwich, Chocolate_pudding, Mashed_potatoes, Mushroom_pasta, Tiramisu, Tomato_soup, Vanilla_pudding]
+ANSWER CQ3 [Tomato_salad]
+ANSWER CQ4 [Cheese_omelette, Cheese_sandwich]
+ANSWER CQ5 [Mushroom_pasta]
+ANSWER CQ6 [Example_lunch_menu]
+ANSWER CQ7 [Tomato_soup]
+ANSWER CQ8 [Cheese_omelette|Cheese_sandwich, Cheese_omelette|Tiramisu, Cheese_sandwich|Chicken_sandwich, Chicken_salad|Chicken_sandwich, Chicken_salad|Tomato_salad, Chicken_salad|Tomato_soup, Chocolate_pudding|Tiramisu, Chocolate_pudding|Vanilla_pudding, Mashed_potatoes|Tomato_salad, Mashed_potatoes|Tomato_soup, Tiramisu|Tomato_soup, Tiramisu|Vanilla_pudding, Tomato_salad|Tomato_soup]
+ANSWER CQ9 [Example_dinner_menu]
+ANSWER CQ10 [Chicken_salad, Chicken_sandwich]
+ANSWER CQ11 [Chicken_salad, Chicken_sandwich, Mashed_potatoes, Tiramisu, Tomato_salad, Tomato_soup]
+ANSWER CQ12 [Tomato_salad]
+ANSWER CQ13 [Cheese_omelette, Cheese_sandwich, Chocolate_pudding, Mashed_potatoes, Mushroom_pasta, Tiramisu, Tomato_soup, Vanilla_pudding]
+ANSWER CQ14 [Chicken_salad, Tomato_salad, Tomato_soup]

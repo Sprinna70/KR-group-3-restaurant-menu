@@ -1,0 +1,10 @@
+TIMING rep=0 load=370.5 consistency=196.0 classify=976.1 queries=320.2
+TIMING rep=0 load=282.5 consistency=222.1 classify=857.5 queries=384.1
+TIMING rep=0 load=319.9 consistency=203.2 classify=873.2 queries=259.3
+TIMING rep=0 load=264.9 consistency=211.8 classify=873.8 queries=374.0
+TIMING rep=0 load=297.2 consistency=188.4 classify=974.5 queries=254.9
+TIMING rep=0 load=343.4 consistency=235.0 classify=778.1 queries=322.9
+TIMING rep=0 load=278.2 consistency=224.0 classify=1167.4 queries=344.7
+TIMING rep=0 load=309.4 consistency=190.9 classify=886.6 queries=285.2
+TIMING rep=0 load=248.2 consistency=180.1 classify=794.7 queries=341.2
+TIMING rep=0 load=283.6 consistency=214.7 classify=973.6 queries=402.3
