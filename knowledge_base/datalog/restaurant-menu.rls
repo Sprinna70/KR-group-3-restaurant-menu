@@ -40,3 +40,37 @@ assertedType("Tomato salad", Salad).
 assertedType("Tomato soup", Soup).
 assertedType("Tomato soup", Starter).
 assertedType("Vanilla pudding", Dessert).
+
+% Ingredients
+assertedType("Basil", VeganCompatibleIngredient).
+assertedType("Beef", Meat).
+assertedType("Bell pepper / Paprika", VeganCompatibleIngredient).
+assertedType("Bell pepper / Paprika", Vegetable).
+assertedType("Bread", GlutenContainingIngredient).
+assertedType("Broccoli", VeganCompatibleIngredient).
+assertedType("Broccoli", Vegetable).
+assertedType("Butter", MilkDerivedIngredient).
+assertedType("Carrot", VeganCompatibleIngredient).
+assertedType("Carrot", Vegetable).
+assertedType("Cheddar", Cheese).
+assertedType("Chicken", Meat).
+assertedType("Cow's milk", MilkDerivedIngredient).
+assertedType("Crab", Shellfish).
+assertedType("Cream", MilkDerivedIngredient).
+assertedType("Cream sauce", Sauce).
+assertedType("Cucumber", VeganCompatibleIngredient).
+assertedType("Cucumber", Vegetable).
+assertedType("Egg", AnimalDerivedIngredient).
+assertedType("Garlic", VeganCompatibleIngredient).
+assertedType("Garlic", Vegetable).
+assertedType("Goat's milk", MilkDerivedIngredient).
+assertedType("Gouda", Cheese).
+assertedType("Lamb", Meat).
+assertedType("Lemon", VeganCompatibleIngredient).
+assertedType("Lettuce", VeganCompatibleIngredient).
+assertedType("Lettuce", Vegetable).
+assertedType("Lobster", Shellfish).
+assertedType("Mozzarella", Cheese).
+assertedType("Olive oil", VeganCompatibleIngredient).
+assertedType("Onion", VeganCompatibleIngredient).
+assertedType("Onion", Vegetable).
