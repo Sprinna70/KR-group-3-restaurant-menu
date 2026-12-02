@@ -1,0 +1,16 @@
+OWA [original KB] Tomato_salad VeganDish: entailed=true negationEntailed=false
+OWA [original KB] Tomato_soup VeganDish: entailed=false negationEntailed=true
+OWA [original KB] Mashed_potatoes VeganDish: entailed=false negationEntailed=true
+OWA [original KB] Cheese_omelette VeganDish: entailed=false negationEntailed=true
+OWA [original KB] Vanilla_pudding VeganDish: entailed=false negationEntailed=true
+OWA [original KB] Chicken_salad VeganDish: entailed=false negationEntailed=true
+OWA [original KB] Tomato_salad VegetarianDish: entailed=true negationEntailed=false
+OWA [original KB] Tomato_soup VegetarianDish: entailed=false negationEntailed=false
+OWA [original KB] Mashed_potatoes VegetarianDish: entailed=false negationEntailed=false
+OWA [original KB] Cheese_omelette VegetarianDish: entailed=false negationEntailed=false
+OWA [original KB] Vanilla_pudding VegetarianDish: entailed=false negationEntailed=false
+OWA [original KB] Chicken_salad VegetarianDish: entailed=false negationEntailed=true
+OWA [without Tomato_salad closure] Tomato_salad VeganDish: entailed=false negationEntailed=false
+OWA [without Tomato_salad closure] Tomato_salad VegetarianDish: entailed=false negationEntailed=false
+OWA VeganDish instances without closure: []
+OWA MenuWithVeganOption without closure: []

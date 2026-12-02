@@ -1,0 +1,42 @@
+FIXTURE CQ1 seeds=Mashed_potatoes
+  fixture individuals=[Butter, Mashed_potatoes, Potato, Salt]
+FIXRESULT CQ1 consistent=true answer=[Mashed_potatoes]
+FIXTURE CQ2 seeds=Tomato_soup
+  fixture individuals=[Cream, Onion, Salt, Tomato, Tomato_soup]
+FIXRESULT CQ2 consistent=true answer=[Tomato_soup]
+FIXTURE CQ3 seeds=Tomato_salad
+  fixture individuals=[Basil, Olive_oil, Salt, Tomato, Tomato_salad]
+FIXRESULT CQ3 consistent=true answer=[Tomato_salad]
+FIXTURE CQ4 seeds=Cheese_sandwich
+  fixture individuals=[Bread, Cheddar, Cheese_sandwich, Wheat_flour]
+FIXRESULT CQ4 consistent=true answer=[Cheese_sandwich]
+FIXTURE CQ5 seeds=Mushroom_pasta
+  fixture individuals=[Cream, Cream_sauce, Mushroom_pasta]
+FIXRESULT CQ5 consistent=true answer=[Mushroom_pasta]
+FIXTURE CQ6 seeds=Example_lunch_menu
+  fixture individuals=[Basil, Bread, Cheddar, Cheese_sandwich, Chicken, Chicken_salad, Example_lunch_menu, Lettuce, Olive_oil, Salt, Tomato, Tomato_salad, Wheat_flour]
+FIXRESULT CQ6 consistent=true answer=[Example_lunch_menu]
+FIXTURE CQ7 seeds=Tomato_soup
+  fixture individuals=[Cream, Onion, Salt, Tomato, Tomato_soup]
+FIXRESULT CQ7 consistent=true answer=[Tomato_soup]
+FIXTURE CQ8 seeds=Cheese_sandwich,Cheese_omelette
+  fixture individuals=[Bread, Cheddar, Cheese_omelette, Cheese_sandwich, Egg, Wheat_flour]
+FIXRESULT CQ8 consistent=true answer=[Cheese_omelette|Cheese_sandwich]
+FIXTURE CQ9 seeds=Example_dinner_menu
+  fixture individuals=[Cows_milk, Cream, Cream_sauce, Example_dinner_menu, Mushroom_pasta, Onion, Salt, Sugar, Tomato, Tomato_soup, Vanilla_pudding]
+FIXRESULT CQ9 consistent=true answer=[Example_dinner_menu]
+FIXTURE CQ10 seeds=Chicken_salad
+  fixture individuals=[Chicken, Chicken_salad, Lettuce, Tomato]
+FIXRESULT CQ10 consistent=true answer=[Chicken_salad]
+FIXTURE CQ11 seeds=Tomato_salad
+  fixture individuals=[Basil, Olive_oil, Salt, Tomato, Tomato_salad]
+FIXRESULT CQ11 consistent=true answer=[Tomato_salad]
+FIXTURE CQ12 seeds=Tomato_salad
+  fixture individuals=[Basil, Olive_oil, Salt, Tomato, Tomato_salad]
+FIXRESULT CQ12 consistent=true answer=[Tomato_salad]
+FIXTURE CQ13 seeds=Cheese_omelette
+  fixture individuals=[Cheddar, Cheese_omelette, Egg]
+FIXRESULT CQ13 consistent=true answer=[Cheese_omelette]
+FIXTURE CQ14 seeds=Tomato_salad,Chicken_salad
+  fixture individuals=[Basil, Chicken, Chicken_salad, Lettuce, Olive_oil, Salt, Tomato, Tomato_salad]
+FIXRESULT CQ14 consistent=true answer=[Chicken_salad, Tomato_salad]
