@@ -1,5 +1,3 @@
-% Write your Nemo program here, or look at the Examples above.
-
 % Class hierarchy
 subClassOf(Meat, AnimalDerivedIngredient).
 subClassOf(MilkDerivedIngredient, AnimalDerivedIngredient).
@@ -21,3 +19,24 @@ subClassOf(DinnerMenu, Menu).
 subClassOf(LunchMenu, Menu).
 subClassOf(Cheese, MilkDerivedIngredient).
 subClassOf(Shellfish, Seafood).
+
+% Menus
+assertedType("Example dinner menu", DinnerMenu).
+assertedType("Example lunch menu", LunchMenu).
+
+% Dishes
+assertedType("Cheese omelette", MainCourse).
+assertedType("Cheese sandwich", MainCourse).
+assertedType("Cheese sandwich", Sandwich).
+assertedType("Chicken salad", MainCourse).
+assertedType("Chicken salad", Salad).
+assertedType("Chicken sandwich", MainCourse).
+assertedType("Chicken sandwich", Sandwich).
+assertedType("Chocolate pudding", Dessert).
+assertedType("Mashed potatoes", SideDish).
+assertedType("Mushroom pasta", MainCourse).
+assertedType("Tiramisu", Dessert).
+assertedType("Tomato salad", Salad).
+assertedType("Tomato soup", Soup).
+assertedType("Tomato soup", Starter).
+assertedType("Vanilla pudding", Dessert).
