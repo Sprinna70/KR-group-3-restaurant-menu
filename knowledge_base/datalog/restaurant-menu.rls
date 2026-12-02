@@ -1,0 +1,23 @@
+% Write your Nemo program here, or look at the Examples above.
+
+% Class hierarchy
+subClassOf(Meat, AnimalDerivedIngredient).
+subClassOf(MilkDerivedIngredient, AnimalDerivedIngredient).
+subClassOf(Seafood, AnimalDerivedIngredient).
+subClassOf(Dessert, Dish).
+subClassOf(MainCourse, Dish).
+subClassOf(Salad, Dish).
+subClassOf(Sandwich, Dish).
+subClassOf(SideDish, Dish).
+subClassOf(Soup, Dish).
+subClassOf(Starter, Dish).
+subClassOf(AnimalDerivedIngredient, Ingredient).
+subClassOf(GlutenContainingIngredient, Ingredient).
+subClassOf(Sauce, Ingredient).
+subClassOf(VeganCompatibleIngredient, Ingredient).
+subClassOf(Vegetable, Ingredient).
+subClassOf(BreakfastMenu, Menu).
+subClassOf(DinnerMenu, Menu).
+subClassOf(LunchMenu, Menu).
+subClassOf(Cheese, MilkDerivedIngredient).
+subClassOf(Shellfish, Seafood).
