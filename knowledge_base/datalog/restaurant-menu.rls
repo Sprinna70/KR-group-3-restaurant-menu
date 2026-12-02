@@ -91,3 +91,36 @@ assertedType("Tuna", Seafood).
 assertedType("Wheat flour", GlutenContainingIngredient).
 assertedType("Wheat flour", VeganCompatibleIngredient).
 assertedType("Yogurt", MilkDerivedIngredient).
+
+% Direct recipe ingredients
+hasDirectIngredient("Bread", "Wheat flour").
+hasDirectIngredient("Cheese omelette", "Cheddar").
+hasDirectIngredient("Cheese omelette", "Egg").
+hasDirectIngredient("Cheese sandwich", "Bread").
+hasDirectIngredient("Cheese sandwich", "Cheddar").
+hasDirectIngredient("Chicken salad", "Chicken").
+hasDirectIngredient("Chicken salad", "Lettuce").
+hasDirectIngredient("Chicken salad", "Tomato").
+hasDirectIngredient("Chicken sandwich", "Bread").
+hasDirectIngredient("Chicken sandwich", "Chicken").
+hasDirectIngredient("Chicken sandwich", "Lettuce").
+hasDirectIngredient("Chocolate pudding", "Cow's milk").
+hasDirectIngredient("Chocolate pudding", "Sugar").
+hasDirectIngredient("Cream sauce", "Cream").
+hasDirectIngredient("Mashed potatoes", "Butter").
+hasDirectIngredient("Mashed potatoes", "Potato").
+hasDirectIngredient("Mashed potatoes", "Salt").
+hasDirectIngredient("Mushroom pasta", "Cream sauce").
+hasDirectIngredient("Tiramisu", "Cream").
+hasDirectIngredient("Tiramisu", "Egg").
+hasDirectIngredient("Tiramisu", "Sugar").
+hasDirectIngredient("Tomato salad", "Basil").
+hasDirectIngredient("Tomato salad", "Olive oil").
+hasDirectIngredient("Tomato salad", "Salt").
+hasDirectIngredient("Tomato salad", "Tomato").
+hasDirectIngredient("Tomato soup", "Cream").
+hasDirectIngredient("Tomato soup", "Onion").
+hasDirectIngredient("Tomato soup", "Salt").
+hasDirectIngredient("Tomato soup", "Tomato").
+hasDirectIngredient("Vanilla pudding", "Cow's milk").
+hasDirectIngredient("Vanilla pudding", "Sugar").
