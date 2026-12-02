@@ -74,3 +74,20 @@ assertedType("Mozzarella", Cheese).
 assertedType("Olive oil", VeganCompatibleIngredient).
 assertedType("Onion", VeganCompatibleIngredient).
 assertedType("Onion", Vegetable).
+assertedType("Parmesan", Cheese).
+assertedType("Pork", Meat).
+assertedType("Potato", VeganCompatibleIngredient).
+assertedType("Potato", Vegetable).
+assertedType("Rice", VeganCompatibleIngredient).
+assertedType("Salmon", Seafood).
+assertedType("Salt", VeganCompatibleIngredient).
+assertedType("Shrimp", Shellfish).
+assertedType("Spinach", VeganCompatibleIngredient).
+assertedType("Spinach", Vegetable).
+assertedType("Sugar", VeganCompatibleIngredient).
+assertedType("Tomato", VeganCompatibleIngredient).
+assertedType("Tomato", Vegetable).
+assertedType("Tuna", Seafood).
+assertedType("Wheat flour", GlutenContainingIngredient).
+assertedType("Wheat flour", VeganCompatibleIngredient).
+assertedType("Yogurt", MilkDerivedIngredient).
