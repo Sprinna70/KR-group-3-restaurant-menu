@@ -124,3 +124,38 @@ hasDirectIngredient("Tomato soup", "Salt").
 hasDirectIngredient("Tomato soup", "Tomato").
 hasDirectIngredient("Vanilla pudding", "Cow's milk").
 hasDirectIngredient("Vanilla pudding", "Sugar").
+
+% Menu offerings
+OffersDish("Example dinner menu", "Mushroom pasta").
+OffersDish("Example dinner menu", "Tomato soup").
+OffersDish("Example dinner menu", "Vanilla pudding").
+OffersDish("Example lunch menu", "Cheese sandwich").
+OffersDish("Example lunch menu", "Chicken salad").
+OffersDish("Example lunch menu", "Tomato salad").
+
+% Specialized ingredient links recorded in the ontology
+hasMeat("Chicken salad", "Chicken").
+hasMeat("Chicken sandwich", "Chicken").
+hasVegetable("Chicken salad", "Lettuce").
+hasVegetable("Chicken salad", "Tomato").
+hasVegetable("Chicken sandwich", "Lettuce").
+hasVegetable("Mashed potatoes", "Potato").
+hasVegetable("Tomato salad", "Tomato").
+hasVegetable("Tomato soup", "Onion").
+hasVegetable("Tomato soup", "Tomato").
+
+% This recipe has a complete list with indirect ingredients, other recipes are partial
+completeRecipe("Tomato salad").
+
+% Inherit types
+isA(?item, ?class) :- assertedType(?item, ?class).
+isA(?item, ?parent) :- isA(?item, ?class), subClassOf(?class, ?parent).
+
+% Domains and ranges
+isA(?menu, Menu) :- OffersDish(?menu, ?dish).
+isA(?dish, Dish) :- OffersDish(?menu, ?dish).
+isA(?ingredient, Ingredient) :- hasIngredient(?owner, ?ingredient).
+isA(?dish, Dish) :- hasMeat(?dish, ?ingredient).
+isA(?ingredient, Meat) :- hasMeat(?dish, ?ingredient).
+isA(?dish, Dish) :- hasVegetable(?dish, ?ingredient).
+isA(?ingredient, Vegetable) :- hasVegetable(?dish, ?ingredient).
