@@ -243,7 +243,7 @@ DairyOrEggDish(?dish) :- isA(?dish, Dish), hasIngredient(?dish, "Egg").
 % CQ14
 TomatoDish(?dish) :- isA(?dish, Dish), hasIngredient(?dish, "Tomato").
 
-% One result table per competency question
+% Result tables
 @export DishWithMilkIngredient :- csv{resource="cq01.csv", format=(string)}.
 @export DishWithAnimalIngredient :- csv{resource="cq02.csv", format=(string)}.
 @export VeganDish :- csv{resource="cq03.csv", format=(string)}.
