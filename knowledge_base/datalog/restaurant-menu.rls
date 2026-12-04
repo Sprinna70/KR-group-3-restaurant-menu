@@ -227,3 +227,34 @@ MeatAndVegetableDish(?dish) :-
 directIngredientCount(?dish, #count(?ingredient)) :-
     isA(?dish, Dish), hasDirectIngredient(?dish, ?ingredient), isA(?ingredient, Ingredient).
 ThreeIngredientDish(?dish) :- directIngredientCount(?dish, ?count), ?count >= 3.
+
+% CQ12
+outsideMeatAndSeafood(?ingredient) :- isA(?ingredient, VeganCompatibleIngredient).
+unverifiedVegetarianIngredient(?dish) :-
+    hasIngredient(?dish, ?ingredient), ~outsideMeatAndSeafood(?ingredient).
+VegetarianDish(?dish) :-
+    recipeForDietCheck(?dish), ~unverifiedVegetarianIngredient(?dish),
+    ~hasIngredientOfType(?dish, Meat), ~hasIngredientOfType(?dish, Seafood).
+
+% CQ13
+DairyOrEggDish(?dish) :- DishWithMilkIngredient(?dish).
+DairyOrEggDish(?dish) :- isA(?dish, Dish), hasIngredient(?dish, "Egg").
+
+% CQ14
+TomatoDish(?dish) :- isA(?dish, Dish), hasIngredient(?dish, "Tomato").
+
+% One result table per competency question
+@export DishWithMilkIngredient :- csv{resource="cq01.csv", format=(string)}.
+@export DishWithAnimalIngredient :- csv{resource="cq02.csv", format=(string)}.
+@export VeganDish :- csv{resource="cq03.csv", format=(string)}.
+@export CheeseDish :- csv{resource="cq04.csv", format=(string)}.
+@export milkThroughComponent :- csv{resource="cq05.csv", format=(string)}.
+@export MenuWithVeganOption :- csv{resource="cq06.csv", format=(string)}.
+@export AnimalIngredientStarter :- csv{resource="cq07.csv", format=(string)}.
+@export sharedDishPair :- csv{resource="cq08.csv", format=(string,string)}.
+@export ThreeCourseMenu :- csv{resource="cq09.csv", format=(string)}.
+@export MeatAndVegetableDish :- csv{resource="cq10.csv", format=(string)}.
+@export ThreeIngredientDish :- csv{resource="cq11.csv", format=(string)}.
+@export VegetarianDish :- csv{resource="cq12.csv", format=(string)}.
+@export DairyOrEggDish :- csv{resource="cq13.csv", format=(string)}.
+@export TomatoDish :- csv{resource="cq14.csv", format=(string)}.
