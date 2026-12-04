@@ -159,3 +159,33 @@ isA(?dish, Dish) :- hasMeat(?dish, ?ingredient).
 isA(?ingredient, Meat) :- hasMeat(?dish, ?ingredient).
 isA(?dish, Dish) :- hasVegetable(?dish, ?ingredient).
 isA(?ingredient, Vegetable) :- hasVegetable(?dish, ?ingredient).
+
+% Disjoint classes
+disjointClasses(Menu, Dish).
+disjointClasses(Menu, Ingredient).
+disjointClasses(Dish, Ingredient).
+disjointClasses(VeganCompatibleIngredient, AnimalDerivedIngredient).
+typeConflict(?item, ?first, ?second) :-
+    disjointClasses(?first, ?second), isA(?item, ?first), isA(?item, ?second).
+
+% Follow ingredient links through as many components as necessary
+hasIngredient(?owner, ?ingredient) :- hasDirectIngredient(?owner, ?ingredient).
+hasIngredient(?dish, ?ingredient) :- hasMeat(?dish, ?ingredient).
+hasIngredient(?dish, ?ingredient) :- hasVegetable(?dish, ?ingredient).
+hasIngredient(?owner, ?ingredient) :-
+    hasIngredient(?owner, ?component), hasIngredient(?component, ?ingredient).
+
+IsIngredientOf(?ingredient, ?owner) :- hasIngredient(?owner, ?ingredient).
+isDirectIngredientOf(?ingredient, ?owner) :- hasDirectIngredient(?owner, ?ingredient).
+hasIngredientOfType(?owner, ?class) :-
+    hasIngredient(?owner, ?ingredient), isA(?ingredient, ?class).
+
+% CQ1 and CQ2
+DishWithMilkIngredient(?dish) :- isA(?dish, Dish), hasIngredientOfType(?dish, MilkDerivedIngredient).
+DishWithAnimalIngredient(?dish) :- isA(?dish, Dish), hasIngredientOfType(?dish, AnimalDerivedIngredient).
+
+ingredientTypeConflict(?dish) :-
+    hasIngredient(?dish, ?ingredient), typeConflict(?ingredient, _, _).
+recipeForDietCheck(?dish) :-
+    isA(?dish, Dish), completeRecipe(?dish), hasIngredient(?dish, _),
+    ~typeConflict(?dish, _, _), ~ingredientTypeConflict(?dish).
