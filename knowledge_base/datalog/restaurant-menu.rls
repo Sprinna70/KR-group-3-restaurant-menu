@@ -194,3 +194,15 @@ recipeForDietCheck(?dish) :-
 unverifiedVeganIngredient(?dish) :-
     hasIngredient(?dish, ?ingredient), ~isA(?ingredient, VeganCompatibleIngredient).
 VeganDish(?dish) :- recipeForDietCheck(?dish), ~unverifiedVeganIngredient(?dish).
+
+% CQ4
+CheeseDish(?dish) :- isA(?dish, Dish), hasIngredientOfType(?dish, Cheese).
+
+% CQ5
+milkThroughComponent(?dish) :-
+    isA(?dish, Dish), hasDirectIngredient(?dish, ?component),
+    hasIngredientOfType(?component, MilkDerivedIngredient).
+
+% CQ6 and CQ7
+MenuWithVeganOption(?menu) :- OffersDish(?menu, ?dish), VeganDish(?dish).
+AnimalIngredientStarter(?dish) :- isA(?dish, Starter), DishWithAnimalIngredient(?dish).
