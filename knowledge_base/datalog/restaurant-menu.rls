@@ -206,3 +206,24 @@ milkThroughComponent(?dish) :-
 % CQ6 and CQ7
 MenuWithVeganOption(?menu) :- OffersDish(?menu, ?dish), VeganDish(?dish).
 AnimalIngredientStarter(?dish) :- isA(?dish, Starter), DishWithAnimalIngredient(?dish).
+
+% CQ8
+SharesIngredientsWith(?left, ?right) :-
+    hasDirectIngredient(?left, ?ingredient), isDirectIngredientOf(?ingredient, ?right).
+sharedDishPair(?left, ?right) :-
+    SharesIngredientsWith(?left, ?right), isA(?left, Dish), isA(?right, Dish),
+    COMPARE(?left, ?right) < 0.
+
+% CQ9
+offersCourse(?menu, ?category) :- OffersDish(?menu, ?dish), isA(?dish, ?category).
+ThreeCourseMenu(?menu) :-
+    offersCourse(?menu, Starter), offersCourse(?menu, MainCourse), offersCourse(?menu, Dessert).
+
+% CQ10
+MeatAndVegetableDish(?dish) :-
+    isA(?dish, Dish), hasIngredientOfType(?dish, Meat), hasIngredientOfType(?dish, Vegetable).
+
+% CQ11
+directIngredientCount(?dish, #count(?ingredient)) :-
+    isA(?dish, Dish), hasDirectIngredient(?dish, ?ingredient), isA(?ingredient, Ingredient).
+ThreeIngredientDish(?dish) :- directIngredientCount(?dish, ?count), ?count >= 3.
