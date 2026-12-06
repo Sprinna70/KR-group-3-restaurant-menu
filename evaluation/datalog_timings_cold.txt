@@ -1,0 +1,10 @@
+TIMING rep=0 load=42.20 reason=4.04 queries=0.18
+TIMING rep=0 load=41.15 reason=3.81 queries=0.17
+TIMING rep=0 load=42.15 reason=3.78 queries=0.16
+TIMING rep=0 load=43.88 reason=3.84 queries=0.16
+TIMING rep=0 load=41.82 reason=3.89 queries=0.17
+TIMING rep=0 load=41.97 reason=3.81 queries=0.18
+TIMING rep=0 load=44.81 reason=3.84 queries=0.16
+TIMING rep=0 load=41.97 reason=3.85 queries=0.17
+TIMING rep=0 load=41.82 reason=3.82 queries=0.18
+TIMING rep=0 load=41.81 reason=3.78 queries=0.17

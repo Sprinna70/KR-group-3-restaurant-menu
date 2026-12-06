@@ -1,18 +1,21 @@
-TIMING rep=0 load=370.2 consistency=250.7 classify=1211.2 queries=229.7
-METRICS axioms=440 logical=165 classes=36 objprops=8 individuals=51 abox=114 tbox=44 rbox=7
-CONSISTENT true
-UNSATISFIABLE []
-ANSWER CQ1 [Cheese_omelette, Cheese_sandwich, Chocolate_pudding, Mashed_potatoes, Mushroom_pasta, Tiramisu, Tomato_soup, Vanilla_pudding]
-ANSWER CQ2 [Cheese_omelette, Cheese_sandwich, Chicken_salad, Chicken_sandwich, Chocolate_pudding, Mashed_potatoes, Mushroom_pasta, Tiramisu, Tomato_soup, Vanilla_pudding]
-ANSWER CQ3 [Tomato_salad]
-ANSWER CQ4 [Cheese_omelette, Cheese_sandwich]
-ANSWER CQ5 [Mushroom_pasta]
-ANSWER CQ6 [Example_lunch_menu]
-ANSWER CQ7 [Tomato_soup]
-ANSWER CQ8 [Cheese_omelette|Cheese_sandwich, Cheese_omelette|Tiramisu, Cheese_sandwich|Chicken_sandwich, Chicken_salad|Chicken_sandwich, Chicken_salad|Tomato_salad, Chicken_salad|Tomato_soup, Chocolate_pudding|Tiramisu, Chocolate_pudding|Vanilla_pudding, Mashed_potatoes|Tomato_salad, Mashed_potatoes|Tomato_soup, Tiramisu|Tomato_soup, Tiramisu|Vanilla_pudding, Tomato_salad|Tomato_soup]
-ANSWER CQ9 [Example_dinner_menu]
-ANSWER CQ10 [Chicken_salad, Chicken_sandwich]
-ANSWER CQ11 [Chicken_salad, Chicken_sandwich, Mashed_potatoes, Tiramisu, Tomato_salad, Tomato_soup]
-ANSWER CQ12 [Tomato_salad]
-ANSWER CQ13 [Cheese_omelette, Cheese_sandwich, Chocolate_pudding, Mashed_potatoes, Mushroom_pasta, Tiramisu, Tomato_soup, Vanilla_pudding]
-ANSWER CQ14 [Chicken_salad, Tomato_salad, Tomato_soup]
+TIMING rep=0 load=205.2 consistency=137.1 classify=558.5 queries=152.8
+TIMING rep=1 load=26.3 consistency=15.3 classify=302.5 queries=126.2
+TIMING rep=2 load=36.5 consistency=17.5 classify=312.4 queries=131.7
+TIMING rep=3 load=17.2 consistency=22.0 classify=277.8 queries=140.6
+TIMING rep=4 load=25.0 consistency=25.0 classify=297.2 queries=128.5
+TIMING rep=5 load=22.0 consistency=16.6 classify=260.9 queries=117.2
+TIMING rep=6 load=13.9 consistency=14.5 classify=277.1 queries=117.9
+TIMING rep=7 load=30.5 consistency=13.1 classify=281.7 queries=116.3
+TIMING rep=8 load=8.6 consistency=9.8 classify=258.9 queries=115.3
+TIMING rep=9 load=8.8 consistency=9.9 classify=244.5 queries=115.1
+TIMING rep=10 load=8.0 consistency=9.3 classify=250.6 queries=121.8
+TIMING rep=11 load=8.6 consistency=9.1 classify=256.4 queries=128.9
+TIMING rep=12 load=11.6 consistency=12.5 classify=254.7 queries=115.4
+TIMING rep=13 load=11.1 consistency=15.6 classify=258.0 queries=114.7
+TIMING rep=14 load=10.9 consistency=14.7 classify=247.2 queries=115.3
+TIMING rep=15 load=7.2 consistency=15.9 classify=249.2 queries=127.3
+TIMING rep=16 load=12.4 consistency=13.6 classify=259.1 queries=128.6
+TIMING rep=17 load=6.7 consistency=8.4 classify=264.2 queries=121.3
+TIMING rep=18 load=6.4 consistency=8.6 classify=241.0 queries=113.1
+TIMING rep=19 load=12.4 consistency=9.2 classify=255.4 queries=117.4
+TIMING rep=20 load=6.0 consistency=8.6 classify=230.5 queries=112.5

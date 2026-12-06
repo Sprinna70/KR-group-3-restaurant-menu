@@ -208,12 +208,37 @@ public class CQEval {
             }
     }
 
+    /** Add closure axioms to four dairy dishes and check vegetarian/vegan entailments. */
+    static void closure(String path) throws Exception {
+        OWLOntologyManager m = OWLManager.createOWLOntologyManager();
+        OWLOntology o = load(m, path);
+        String[][] dishes = {{"Tomato_soup", "Tomato", "Cream", "Salt", "Onion"},
+            {"Mashed_potatoes", "Butter", "Potato", "Salt"}, {"Cheese_omelette", "Egg", "Cheddar"},
+            {"Vanilla_pudding", "Cows_milk", "Sugar"}};
+        for (String[] d : dishes) {
+            Set<OWLNamedIndividual> ings = new HashSet<>();
+            for (int k = 1; k < d.length; k++) ings.add(i(d[k]));
+            m.addAxiom(o, df.getOWLClassAssertionAxiom(df.getOWLObjectAllValuesFrom(p("hasIngredient"),
+                    df.getOWLObjectOneOf(ings)), i(d[0])));
+        }
+        OWLReasoner r = reasoner(o);
+        System.out.println("CLOSURE consistent=" + r.isConsistent());
+        String[] names = {"Tomato_soup", "Mashed_potatoes", "Cheese_omelette", "Vanilla_pudding"};
+        report("closure on 4 dairy dishes", r, names);
+        System.out.println("CLOSURE VegetarianDish=" + inst(r, c("VegetarianDish")));
+        System.out.println("CLOSURE Cream and (Meat or Seafood) satisfiable=" + r.isSatisfiable(
+                df.getOWLObjectIntersectionOf(df.getOWLObjectOneOf(i("Cream")),
+                        df.getOWLObjectUnionOf(c("Meat"), c("Seafood")))));
+        r.dispose();
+    }
+
     public static void main(String[] a) throws Exception {
         switch (a[0]) {
             case "full" -> full(a[1], Integer.parseInt(a[2]));
             case "fixtures" -> fixtures(a[1]);
             case "contra" -> contradictions(a[1]);
             case "owa" -> openWorld(a[1]);
+            case "closure" -> closure(a[1]);
         }
     }
 }

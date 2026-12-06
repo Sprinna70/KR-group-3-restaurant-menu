@@ -1,0 +1,91 @@
+{
+ "rule": "DishWithAnimalIngredient(?dish) :- isA(?dish, Dish), hasIngredientOfType(?dish, AnimalDerivedIngredient) .",
+ "assignment": {
+  "?_2": "<Dish>",
+  "?_3": "<AnimalDerivedIngredient>",
+  "?dish": "\"Mushroom pasta\""
+ },
+ "subtraces": [
+  {
+   "rule": "isA(?dish, Dish) :- OffersDish(?menu, ?dish) .",
+   "assignment": {
+    "?menu": "\"Example dinner menu\"",
+    "?dish": "\"Mushroom pasta\""
+   },
+   "subtraces": [
+    {
+     "fact": "OffersDish(\"Example dinner menu\", \"Mushroom pasta\")"
+    }
+   ]
+  },
+  {
+   "rule": "hasIngredientOfType(?owner, ?class) :- hasIngredient(?owner, ?ingredient), isA(?ingredient, ?class) .",
+   "assignment": {
+    "?ingredient": "\"Cream\"",
+    "?owner": "\"Mushroom pasta\"",
+    "?class": "<AnimalDerivedIngredient>"
+   },
+   "subtraces": [
+    {
+     "rule": "hasIngredient(?owner, ?ingredient) :- hasIngredient(?owner, ?component), hasIngredient(?component, ?ingredient) .",
+     "assignment": {
+      "?component": "\"Cream sauce\"",
+      "?ingredient": "\"Cream\"",
+      "?owner": "\"Mushroom pasta\""
+     },
+     "subtraces": [
+      {
+       "rule": "hasIngredient(?owner, ?ingredient) :- hasDirectIngredient(?owner, ?ingredient) .",
+       "assignment": {
+        "?owner": "\"Mushroom pasta\"",
+        "?ingredient": "\"Cream sauce\""
+       },
+       "subtraces": [
+        {
+         "fact": "hasDirectIngredient(\"Mushroom pasta\", \"Cream sauce\")"
+        }
+       ]
+      },
+      {
+       "rule": "hasIngredient(?owner, ?ingredient) :- hasDirectIngredient(?owner, ?ingredient) .",
+       "assignment": {
+        "?ingredient": "\"Cream\"",
+        "?owner": "\"Cream sauce\""
+       },
+       "subtraces": [
+        {
+         "fact": "hasDirectIngredient(\"Cream sauce\", \"Cream\")"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "isA(?item, ?parent) :- isA(?item, ?class), subClassOf(?class, ?parent) .",
+     "assignment": {
+      "?parent": "<AnimalDerivedIngredient>",
+      "?item": "\"Cream\"",
+      "?class": "<MilkDerivedIngredient>"
+     },
+     "subtraces": [
+      {
+       "rule": "isA(?item, ?class) :- assertedType(?item, ?class) .",
+       "assignment": {
+        "?item": "\"Cream\"",
+        "?class": "<MilkDerivedIngredient>"
+       },
+       "subtraces": [
+        {
+         "fact": "assertedType(\"Cream\", MilkDerivedIngredient)"
+        }
+       ]
+      },
+      {
+       "fact": "subClassOf(MilkDerivedIngredient, AnimalDerivedIngredient)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,16 +1,10 @@
-OWA [original KB] Tomato_salad VeganDish: entailed=true negationEntailed=false
-OWA [original KB] Tomato_soup VeganDish: entailed=false negationEntailed=true
-OWA [original KB] Mashed_potatoes VeganDish: entailed=false negationEntailed=true
-OWA [original KB] Cheese_omelette VeganDish: entailed=false negationEntailed=true
-OWA [original KB] Vanilla_pudding VeganDish: entailed=false negationEntailed=true
-OWA [original KB] Chicken_salad VeganDish: entailed=false negationEntailed=true
-OWA [original KB] Tomato_salad VegetarianDish: entailed=true negationEntailed=false
-OWA [original KB] Tomato_soup VegetarianDish: entailed=false negationEntailed=false
-OWA [original KB] Mashed_potatoes VegetarianDish: entailed=false negationEntailed=false
-OWA [original KB] Cheese_omelette VegetarianDish: entailed=false negationEntailed=false
-OWA [original KB] Vanilla_pudding VegetarianDish: entailed=false negationEntailed=false
-OWA [original KB] Chicken_salad VegetarianDish: entailed=false negationEntailed=true
-OWA [without Tomato_salad closure] Tomato_salad VeganDish: entailed=false negationEntailed=false
-OWA [without Tomato_salad closure] Tomato_salad VegetarianDish: entailed=false negationEntailed=false
-OWA VeganDish instances without closure: []
-OWA MenuWithVeganOption without closure: []
+TIMING rep=0 load=178.5 consistency=145.0 classify=650.3 queries=188.6
+TIMING rep=0 load=177.4 consistency=127.3 classify=524.7 queries=178.6
+TIMING rep=0 load=197.5 consistency=107.6 classify=568.3 queries=178.0
+TIMING rep=0 load=199.6 consistency=148.6 classify=532.9 queries=164.8
+TIMING rep=0 load=199.0 consistency=120.1 classify=582.7 queries=167.7
+TIMING rep=0 load=189.2 consistency=111.9 classify=525.2 queries=156.9
+TIMING rep=0 load=204.4 consistency=111.7 classify=463.6 queries=177.5
+TIMING rep=0 load=187.2 consistency=126.5 classify=597.8 queries=200.2
+TIMING rep=0 load=183.3 consistency=125.4 classify=543.5 queries=181.3
+TIMING rep=0 load=192.2 consistency=115.9 classify=567.9 queries=171.0

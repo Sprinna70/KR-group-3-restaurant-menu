@@ -1,0 +1,11 @@
+CLOSURE consistent=true
+OWA [closure on 4 dairy dishes] Tomato_soup VeganDish: entailed=false negationEntailed=true
+OWA [closure on 4 dairy dishes] Mashed_potatoes VeganDish: entailed=false negationEntailed=true
+OWA [closure on 4 dairy dishes] Cheese_omelette VeganDish: entailed=false negationEntailed=true
+OWA [closure on 4 dairy dishes] Vanilla_pudding VeganDish: entailed=false negationEntailed=true
+OWA [closure on 4 dairy dishes] Tomato_soup VegetarianDish: entailed=false negationEntailed=false
+OWA [closure on 4 dairy dishes] Mashed_potatoes VegetarianDish: entailed=false negationEntailed=false
+OWA [closure on 4 dairy dishes] Cheese_omelette VegetarianDish: entailed=false negationEntailed=false
+OWA [closure on 4 dairy dishes] Vanilla_pudding VegetarianDish: entailed=false negationEntailed=false
+CLOSURE VegetarianDish=[Tomato_salad]
+CLOSURE Cream and (Meat or Seafood) satisfiable=true
